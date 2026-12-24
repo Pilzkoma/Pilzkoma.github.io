@@ -35,7 +35,7 @@ small { font-size: .9375rem; font-weight: 500; }
 const code = location.hash.slice(1), fields = code.split(".");
 const kinds = { r: "Rennen", d: "Driften", f: "Frei" }, maps = { c: "Stadt", b: "Strand", d: "Wüste", s: "Schnee" };
 try {
-  if (!/^1[cbds][rdf][a-zA-Z]*\.\d*\.[\w-]*$/.test(code)) throw 0;
+  if (!/^1[cbds][rdf][a-zA-Z]*\.\d*\.[\w-]*(\.[0-9A-Za-z]{6})?$/.test(code)) throw 0;
   const bytes = Uint8Array.from(atob(fields[2].replace(/-/g, "+").replace(/_/g, "/")), c => c.charCodeAt(0));
   const [, map, kind] = code, rival = Number(fields[1]);
   document.getElementById("name").textContent = new TextDecoder().decode(bytes) || "Parcours";
