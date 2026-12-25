@@ -33,14 +33,14 @@ small { font-size: .9375rem; font-weight: 500; }
 <script>
 // Everything stays in the browser, the part behind the # is never sent.
 const code = location.hash.slice(1), fields = code.split(".");
-const kinds = { r: "Rennen", d: "Driften", f: "Frei" }, maps = { c: "Stadt", b: "Strand", d: "Wüste", s: "Schnee" };
+const kinds = { r: "Rennen", d: "Driften", f: "Frei" }, widths = { n: "enge Bahn", w: "breite Bahn" }, maps = { c: "Stadt", b: "Strand", d: "Wüste", s: "Schnee" };
 try {
-  if (!/^1[cbds][rdf][a-zA-Z]*\.\d*\.[\w-]*(\.[0-9A-Za-z]{6})?$/.test(code)) throw 0;
+  if (!/^1[cbds][rdf][a-zA-Z]*\.\d*\.[\w-]*(\.[0-9A-Za-z]{6})?(\.[nw])?$/.test(code)) throw 0;
   const bytes = Uint8Array.from(atob(fields[2].replace(/-/g, "+").replace(/_/g, "/")), c => c.charCodeAt(0));
   const [, map, kind] = code, rival = Number(fields[1]);
   document.getElementById("name").textContent = new TextDecoder().decode(bytes) || "Parcours";
   const goal = kind === "r" ? (rival / 100).toLocaleString("de", { minimumFractionDigits: 2 }) + " s" : rival.toLocaleString("de") + " Punkte";
-  document.getElementById("text").textContent = `${kinds[kind]}, ${maps[map]}.` + (rival ? ` Zu schlagen: ${goal}` : "");
+  document.getElementById("text").textContent = [kinds[kind], maps[map], ...(fields.length > 3 && widths[fields.at(-1)] ? [widths[fields.at(-1)]] : [])].join(", ") + "." + (rival ? ` Zu schlagen: ${goal}` : "");
   document.getElementById("open").href = "chickendrift://parcours#" + code;
 } catch {
   document.getElementById("name").textContent = "Link unvollständig";
